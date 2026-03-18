@@ -1,7 +1,7 @@
 // controllers/message.controller.js
 import Message from "../models/message.model.js";
 
-// send message
+
 export const sendMessage = async (req, res) => {
     const { message, receiverId } = req.body;
 
@@ -16,9 +16,10 @@ export const sendMessage = async (req, res) => {
     });
 };
 
-// get my messages with optional pagination
+
 export const getMyMessages = async (req, res) => {
-    const page = parseInt(req.query.page) || 1; // page number from query
+    const page = parseInt(req.query.page) || 1; 
+
     const limit = 5;
     const skip = (page - 1) * limit;
 

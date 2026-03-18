@@ -3,19 +3,15 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-// لازم نحسب __dirname في ES modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// مسار مجلد رفع الصور
-const uploadDir = path.join(__dirname, "uploads");
+const uploadDir = path.join(__dirname, "../../uploads");
 
-// لو المجلد مش موجود، اعمل مجلد
 if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-// إعداد التخزين
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, uploadDir);
@@ -25,7 +21,6 @@ const storage = multer.diskStorage({
     }
 });
 
-// فلتر للملفات (صور فقط)
 const fileFilter = (req, file, cb) => {
     if (file.mimetype.startsWith("image/")) {
         cb(null, true);
@@ -34,5 +29,4 @@ const fileFilter = (req, file, cb) => {
     }
 };
 
-// حد أقصى لحجم الصورة 5MB
 export const upload = multer({ storage, fileFilter, limits: { fileSize: 5 * 1024 * 1024 } });

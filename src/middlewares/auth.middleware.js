@@ -8,7 +8,7 @@ export const auth = (req, res, next) => {
         return res.json({ message: "Token required" });
     }
 
-    jwt.verify(token, process.env.ACCESS_SECRET, (err, decoded) => {
+    jwt.verify(token, process.env.JWT_ACCESS_SECRET, (err, decoded) => {
 
         if (err) {
             return res.json({ message: "Invalid token" });

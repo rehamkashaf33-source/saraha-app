@@ -12,14 +12,14 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-// Middleware
+
 app.use(express.json());
 app.use(cors());
 
-// Serve static files for uploaded images (keep src/uploads)
+
 app.use("/uploads", express.static(path.join(__dirname, "src/uploads")));
 
-// Routes
+
 app.use("/auth", authRoutes);
 app.use("/messages", messageRoutes);
 app.use("/users", userRoutes);
