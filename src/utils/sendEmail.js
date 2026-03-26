@@ -16,8 +16,8 @@ export const sendEmail = async (email, otp) => {
     from: process.env.EMAIL,
     to: email,
     subject: "Verify Email",
-    text: `Your OTP code is ${otp}`
+    text: `Your OTP code is ${otp}`  
   });
 
-  console.log(`OTP sent to ${email}`);
+  console.log(`OTP sent to ${email}`);  
 };
