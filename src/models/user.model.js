@@ -13,11 +13,17 @@ const userSchema = new mongoose.Schema({
     },
     otp: String,
     otpExpire: Date,
-    profileImage: String,        
+    profileImage: String,
     coverImages: { type: [String], default: [] },
     gallery: { type: [String], default: [] },
     visitCount: { type: Number, default: 0 },
-    role: { type: String, default: "user" }
+    role: { type: String, default: "user" },
+
+
+    failedLoginAttempts: { type: Number, default: 0 },
+    bannedUntil: { type: Date, default: null },
+    twoFactorEnabled: { type: Boolean, default: false }
+
 }, { timestamps: true });
 
 export default mongoose.model("User", userSchema);
